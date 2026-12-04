@@ -31,7 +31,7 @@ knitr::knit_hooks$set(inline = function(x) {
 
 The [Charles University Library](https://library.cuni.cz/) collects data on Open Access publishing fees paid for by faculties budgets at Charles University and kindly provides this data to OpenAPC.
 
-Contact person is [Yuliia Leshchenko](mailto: openscience@cuni.cz).
+Contact person is [Tereza Billichová](mailto: openscience@cuni.cz).
 
 ## Cost data
 
