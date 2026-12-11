@@ -28,7 +28,7 @@ download_apc <- function(path = NULL, dir = "tmp", file = "apc_de.csv"){
 
 # Christoph: C, Julia: Anything else than C 
 AUTHOR <- "J"
-VERSION <- "v5.15.2-3-1"
+VERSION <- "master"
 INSTITUTION <- "Koeln U"
 NEW_APC_FILE <- "apc_ohneVertrag_2025_KoelnU_enriched.csv"
 NEW_TA_FILE <- "apc_goldDEAL_2025_KoelnU_enriched.csv"
@@ -74,14 +74,14 @@ Contact person for the data set is `r paste("[",CONTACT,"](mailto:",CONTACT_MAIL
 
 #' Download APC spreadsheet from github which requires to Curl installed
 
-my.apc_de <- download_apc(c(paste("https://raw.githubusercontent.com/OpenAPC/openapc-de/refs/tags/",VERSION,"/data/apc_de.csv", sep="")))
-my.ta <- download_apc(c(paste("https://raw.githubusercontent.com/OpenAPC/openapc-de/refs/tags/",VERSION,"/data/transformative_agreements/transformative_agreements.csv", sep="")))
+my.apc_de <- download_apc(c(paste("https://raw.githubusercontent.com/OpenAPC/openapc-de/",VERSION,"/data/apc_de.csv", sep="")))
+my.ta <- download_apc(c(paste("https://raw.githubusercontent.com/OpenAPC/openapc-de/",VERSION,"/data/transformative_agreements/transformative_agreements.csv", sep="")))
 my.apc_ta_joined <- bind_rows(my.apc_de, my.ta)
 my.apc <- my.apc_ta_joined %>% filter(!is.na(euro)) %>% filter(institution == INSTITUTION)
 my.apc <- droplevels(my.apc)
 
 if(!is.na(NEW_APC_FILE)) {
-  my.apc_new <- download_apc(c(paste("https://raw.githubusercontent.com/OpenAPC/openapc-de/refs/tags/",VERSION,"/data/",ins[1,7],"/",NEW_APC_FILE, sep="")))
+  my.apc_new <- download_apc(c(paste("https://raw.githubusercontent.com/OpenAPC/openapc-de/",VERSION,"/data/",ins[1,7],"/",NEW_APC_FILE, sep="")))
   my.apc_new <- my.apc_new %>% filter(!is.na(euro)) %>% filter(!is.na(institution))
   my.apc_new_count <- format(nrow(my.apc_new), big.mark =",")
 } else {
@@ -90,7 +90,7 @@ if(!is.na(NEW_APC_FILE)) {
 }
 
 if(!is.na(NEW_TA_FILE)) {
-  my.ta_apc_new <- download_apc(c(paste("https://raw.githubusercontent.com/OpenAPC/openapc-de/refs/tags/",VERSION,"/data/",ins[1,7],"/",NEW_TA_FILE, sep="")))
+  my.ta_apc_new <- download_apc(c(paste("https://raw.githubusercontent.com/OpenAPC/openapc-de/",VERSION,"/data/",ins[1,7],"/",NEW_TA_FILE, sep="")))
   my.ta_apc_new <- my.ta_apc_new %>% filter(!is.na(euro)) %>% filter(!is.na(institution))
   my.ta_apc_new_count <- format(nrow(my.ta_apc_new), big.mark =",")
 } else {
