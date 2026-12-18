@@ -27,14 +27,14 @@ download_apc <- function(path = NULL, dir = "tmp", file = "apc_de.csv"){
 }
 
 # Christoph: C, Julia: Anything else than C 
-AUTHOR <- "C"
-VERSION <- "v5.1.3-1-3"
-INSTITUTION <- "Tuebingen U"
-NEW_APC_FILE <- "oapk_2023_tuebingen_u_enriched.csv"
-NEW_TA_FILE <- "oapk_2023_tuebingen_u_TA_enriched.csv"
-DATE <- "2026-03-08 04:00:00"
-CONTACT <- "Ute Grimmel-Holzwarth"
-CONTACT_MAIL <- "openaccess@ub.uni-tuebingen.de"
+AUTHOR <- ""
+VERSION <- ""
+INSTITUTION <- ""
+NEW_APC_FILE <- ""
+NEW_TA_FILE <- ""
+DATE <- "2026-12-18 12:00:00"
+CONTACT <- ""
+CONTACT_MAIL <- ""
 HAS_BPC <- FALSE
 
 institutions <- download_apc(c(paste("https://raw.githubusercontent.com/OpenAPC/openapc-de/refs/heads/master/data/institutions.csv", sep="")))
@@ -48,7 +48,7 @@ file_part <- paste(ins[1,2],"_","date_lower", sep="")
 layout:     post
 author:     `r ifelse(AUTHOR == "C", "Christoph Broschinski", "Julia Bartlewski")`
 author_lnk: `r ifelse(AUTHOR == "C", "https://github.com/cbroschinski", "https://github.com/jbartlewski")`
-title:      `r paste(INSTITUTION," 2024 data integrated", sep="")`
+title:      `r paste(INSTITUTION," 2025 data integrated", sep="")`
 date:       `r DATE`
 summary:    
 categories: [general, openAPC]
